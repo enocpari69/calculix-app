@@ -10,7 +10,32 @@ print("hola bienvenido " + nombre)
 #funciones del programa de calculix
 
 #suma
- def suma 
+def sumar():
+    try:
+        # Pide varios números separados por espacio
+        entrada = input("Ingresa los números separados por espacio: ")
+
+        # Convierte la entrada en una lista de floats
+        numeros = [float(n) for n in entrada.split()]
+
+        # Suma los números de la lista
+        total = sum(numeros)
+
+        # Si la suma es un número entero (ej. 15.0), lo muestra como entero
+        if total.is_integer():
+            print(f"La suma es: {int(total)}")
+            return int(total)
+        else:
+            print(f"La suma es: {total}")
+            return total
+
+    except ValueError:
+        print("Error: Debes ingresar números válidos (enteros o decimales)")
+        return None
+
+
+
+
 
 #resta 
 
@@ -25,17 +50,21 @@ print("hola bienvenido " + nombre)
 #uso de match para funcionalidad de elejir funciones 
 print("=== MENÚ ===")
 
-print("escoge una ocion ")
+print("escoge una opcion ")
 print("")
 
-print('suma          0 ','resta         1','multipicacion 2', 'division      3' ,sep='\n')
+print('suma          1 ','resta         2','multipicacion 3', 'division      4' ,sep='\n')
 print()
 
-opcion = int(input("Elige una opción: "))
+opcion = int(input("opción: _ "))
 
 match opcion:
     case 1:
-        print("opcion1")
+        print(" elejiste la opcion de suma ")
+        # Ejecutar la función
+        sumar()
+        
+
     case 2:
         print("opcion 2")
     case 3:
