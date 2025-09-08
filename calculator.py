@@ -7,6 +7,19 @@ nombre=input("ingrese su nombre:")
 
 print("hola bienvenido " + nombre)
 
+#funciones del programa de calculix
+
+#suma
+ def suma 
+
+#resta 
+
+
+#multiplicacion 
+
+
+#division
+
 
 
 #uso de match para funcionalidad de elejir funciones 
