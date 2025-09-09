@@ -38,12 +38,35 @@ def sumar():
 
 
 #resta 
+def restar():
+    entrada = input("Ingresa los números a restar separados por espacio: ")
+    numeros = [float(n) for n in entrada.split()]
+    resultado = numeros[0]
+    for n in numeros[1:]:
+        resultado -= n
+    return resultado
+#multiplicacion
 
-
-#multiplicacion 
-
+def multiplicar():
+    entrada = input("Ingresa los números a multiplicar separados por espacio: ")
+    numeros = [float(n) for n in entrada.split()]
+    resultado = 1
+    for n in numeros:
+        resultado *= n
+    return resultado
 
 #division
+
+def dividir():
+    entrada = input("Ingresa los números a dividir separados por espacio: ")
+    numeros = [float(n) for n in entrada.split()]
+    resultado = numeros[0]
+    for n in numeros[1:]:
+        if n == 0:
+            return "Error: división entre 0"
+        resultado /= n
+    return resultado
+
 
 
 
@@ -66,8 +89,21 @@ match opcion:
         
 
     case 2:
-        print("opcion 2")
+        print("elejiste la opcion de resta")
+        # Ejecutar la función
+        
+        a = restar()
+        print("La resta es:", a)
+
+      
     case 3:
-        print("opcion3")
+        print("elejiste la opcion de  multiplicacion")
+        # Ejecutar la función
+        b=multiplicar()
+        print("la multiplicacion es ",b)
     case _:
-        print("Opcion4")
+        print("elejiste la opcion de division")
+        # Ejecutar la función
+        c=dividir()
+        print("la division es ",c)
+        
