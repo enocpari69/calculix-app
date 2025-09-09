@@ -68,8 +68,39 @@ def restar():
 
 
 #multiplicacion 
+def multiplicar():
+    try:
+    #entrada de datos 
+        entrada = input("Ingresa los números separados por espacio: ")
+        #condicional para entrada de datos
+        if not entrada.strip():
+            print("No ingresaste ningún número.")
+            return 0
+        #agregado variable lista de numeros  asignando a entrada y 
+        # convirtiendo en lista con .split()
+        lista_numeros = entrada.split()
+        #convertir en float cada numero que esta lista_numeros y agregar a  numeros
+        numeros = [float(n) for n in lista_numeros]
+        #operacon y logica  de multiplicacion 
+        resultado = numeros[0]
+        for n in numeros[1:]:
+            resultado *= n
+        #si la suma es entero lo muestra como entero 
+        if resultado.is_integer():
+            resultado = int(resultado)
+        print(f"La multiplicacion es : {resultado}")
+        return resultado
+    except ValueError:
+        print("Error: Debes ingresar números válidos (enteros o decimales)")
+        return None
 
-#division
+      
+
+
+    
+
+
+
 
 
 
@@ -99,6 +130,7 @@ match opcion:
     case 3:
         print("elejiste la opcion de multiplicacion ")
         #ejecutar la funcion
+        multiplicar()
     case _:
         print("elejiste la opcion de  division")
         #ejecutar la funcion
