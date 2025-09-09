@@ -39,9 +39,35 @@ def sumar():
 
 #resta 
 
+def restar():
+    try:
+        #entrada de datos 
+        entrada = input("Ingresa los números separados por espacio: ")
+        #condicional para entrada de datos
+        if not entrada.strip():
+            print("No ingresaste ningún número.")
+            return 0
+        #agregado variable lista de numeros  asignando a entrada y 
+        # convirtiendo en lista con .split()
+        lista_numeros = entrada.split()
+        #convertir en float cada numero que esta lista_numeros y agregar a  numeros
+        numeros = [float(n) for n in lista_numeros]
+        #operacon y logica  de resta 
+        resultado = numeros[0]
+        for n in numeros[1:]:
+            resultado -= n
+        #si la suma es entero lo muestra como entero 
+        if resultado.is_integer():
+            resultado = int(resultado)
+        print(f"La resta es: {resultado}")
+        return resultado
+    except ValueError:
+        print("Error: Debes ingresar números válidos (enteros o decimales)")
+        return None
+
+
 
 #multiplicacion 
-
 
 #division
 
@@ -66,17 +92,15 @@ match opcion:
         
 
     case 2:
-        print("opcion 2")
+        print("elejiste la opcion de resta")
+        #ejecutar la funcion
+        restar()
+
     case 3:
-        print("opcion3")
+        print("elejiste la opcion de multiplicacion ")
+        #ejecutar la funcion
     case _:
-        print("Opcion4")
+        print("elejiste la opcion de  division")
+        #ejecutar la funcion
 
 
-#recordatorio sobre esta rama **********************
-#  agregar funciones de resta multiplicacion y division- llamar la funcion como la funcion de suma 
-#que complete
-#
-#mejor el codigo con buqles y manejo de errores 
-
-# salida ,continuar   dar opciones dentro de opcion ejemplo calcular figuras geometricas  y operaciones basicas
