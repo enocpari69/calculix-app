@@ -138,27 +138,36 @@ print("")
 print('suma          1 ','resta         2','multipicacion 3', 'division      4' ,sep='\n')
 print()
 
-opcion = int(input("opción: _ "))
+try:
 
-match opcion:
-    case 1:
-        print(" elejiste la opcion de suma ")
-        # Ejecutar la función
-        sumar()
-        
+    opcion = int(input("opción: _ "))
 
-    case 2:
-        print("elejiste la opcion de resta")
-        #ejecutar la funcion
-        restar()
 
-    case 3:
-        print("elejiste la opcion de multiplicacion ")
-        #ejecutar la funcion
-        multiplicar()
-    case _:
-        print("elejiste la opcion de  division")
-        #ejecutar la funcion
-        dividir()
+    match opcion:
+        case 1:
+            print(" elejiste la opcion de suma ")
+            # Ejecutar la función
+            sumar()
+            
 
+        case 2:
+            print("elejiste la opcion de resta")
+            #ejecutar la funcion
+            restar()
+
+        case 3:
+            print("elejiste la opcion de multiplicacion ")
+            #ejecutar la funcion
+            multiplicar()
+        case 4:
+            print("elejiste la opcion de  division")
+            #ejecutar la funcion
+            dividir()
+
+        case _:
+            print("losiento debes elejir un numero asignado en menu de opciones")
+            #ejecutar la funcion
+
+except ValueError:
+    print("error debes poner un numero asignado a cada opcion")
 
