@@ -71,3 +71,12 @@ match opcion:
         print("opcion3")
     case _:
         print("Opcion4")
+
+
+#recordatorio sobre esta rama **********************
+#  agregar funciones de resta multiplicacion y division- llamar la funcion como la funcion de suma 
+#que complete
+#
+#mejor el codigo con buqles y manejo de errores 
+
+# salida ,continuar   dar opciones dentro de opcion ejemplo calcular figuras geometricas  y operaciones basicas

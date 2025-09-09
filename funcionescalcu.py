@@ -51,3 +51,7 @@ def sumar():
 
 # Ejecutar la función
 sumar()
+
+
+
+#restar
