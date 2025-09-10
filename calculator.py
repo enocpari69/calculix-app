@@ -5,10 +5,11 @@ print("bienvenido a calculix app")
 nombre=0
 nombre=input("ingrese su nombre:")
 
-print("hola bienvenido " + nombre)
+print("hola bienvenido " + nombre +" al menu principal")
 
 #funciones del programa de calculix
 
+#funciones de calculadora 
 #suma
 def sumar():
     try:
@@ -120,54 +121,74 @@ def dividir ():
     except ValueError:
         print("Error: Debes ingresar números válidos (enteros o decimales)")
         return None
-
-
     
+print("")   
+# menu principal de la aplicacion
+print("======MENU-PRINCIPAL========")
 
-
-
-
-
-
-#uso de match para funcionalidad de elejir funciones 
-print("=== MENÚ ===")
-
-print("escoge una opcion ")
+print("escoge una opcion")   
 print("")
+print('calculadora generica: x','calculadora de areas de figuras geometricas : z',sep='\n') 
 
-print('suma          1 ','resta         2','multipicacion 3', 'division      4' ,sep='\n')
-print()
 
 try:
-
-    opcion = int(input("opción: _ "))
-
-
-    match opcion:
-        case 1:
-            print(" elejiste la opcion de suma ")
-            # Ejecutar la función
-            sumar()
+        opcion_pricipal= input("opcion:_")
+        print("")
+        
+        match opcion_pricipal:
             
+            case "x":
 
-        case 2:
-            print("elejiste la opcion de resta")
-            #ejecutar la funcion
-            restar()
+                print("")
+                print("escogiste la opcion de calculadora generica")
+                #uso de match para funcionalidad de elejir funciones 
+                print("=== MENÚ ===")
 
-        case 3:
-            print("elejiste la opcion de multiplicacion ")
-            #ejecutar la funcion
-            multiplicar()
-        case 4:
-            print("elejiste la opcion de  division")
-            #ejecutar la funcion
-            dividir()
+                print("escoge una opcion ")
+                print("")
 
-        case _:
-            print("losiento debes elejir un numero asignado en menu de opciones")
-            #ejecutar la funcion
+                print('suma          1 ','resta         2','multipicacion 3', 'division      4' ,sep='\n')
+                print()
 
+                try:
+
+                    opcion = int(input("opción: _ "))
+
+
+                    match opcion:
+
+                        case 1:
+                            print(" elejiste la opcion de suma ")
+                            # Ejecutar la función
+                            sumar()
+                            
+
+                        case 2:
+                            print("elejiste la opcion de resta")
+                            #ejecutar la funcion
+                            restar()
+
+                        case 3:
+                            print("elejiste la opcion de multiplicacion ")
+                            #ejecutar la funcion
+                            multiplicar()
+                        case 4:
+                            print("elejiste la opcion de  division")
+                            #ejecutar la funcion
+                            dividir()
+
+                        case _:
+                            print("losiento debes elejir un numero asignado en menu de opciones")
+                            #ejecutar la funcion
+
+                except ValueError:
+                    print("error debes poner un numero asignado a cada opcion")
+
+
+            case "z":
+                print("esgogiste la opcion de calculo de Areas de figuras geometricas")
+            case _:
+                print("losiento debe elejir solo x o   y ")
+                
 except ValueError:
-    print("error debes poner un numero asignado a cada opcion")
-
+    print("error debes poner una letra no un numero")
