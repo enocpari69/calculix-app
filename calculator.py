@@ -122,6 +122,34 @@ def dividir ():
         print("Error: Debes ingresar números válidos (enteros o decimales)")
         return None
     
+#funciones para calcular Areas de figuras geometricas
+
+#funcion area de un cuadrado 
+
+def cuadrado(a):
+    return a*a
+
+
+
+#funcion area de un circulo 
+
+def circulo(r):
+    return 3.1416*r*r
+
+
+
+#funcion area de un triangulo
+def triangulo(l):
+    return l*l*l
+
+
+
+#funcion area de un rectangulo
+def rectangulo (b,h):
+    return b*h
+
+
+
 print("")   
 # menu principal de la aplicacion
 print("======MENU-PRINCIPAL========")
@@ -187,6 +215,35 @@ try:
 
             case "z":
                 print("esgogiste la opcion de calculo de Areas de figuras geometricas")
+                print("escoge  el numero asignado de la figura geometrica que quiera calcular su area")
+                print("")
+
+                print('cuadrado     0 ','triangulo    1','rectangulo   2', 'circulo      3' ,sep='\n')
+                print()
+
+                opciones=int(input("elijo: "))
+
+                if opciones==0:
+                    entrada=int(input("ingrese el lado del cuadrado  "))
+                    print("el area del cuadrado es "+str(cuadrado(entrada)) )
+
+                elif opciones==1:
+                    entrada=int(input("ingrese el lado del triangulo: "))
+                    print("el area del triangulo es "+ str(triangulo(entrada)))
+
+                elif opciones==2:
+                
+                    # Pedir base y altura por separado
+                    base = int(input("Ingrese la base del rectángulo: "))
+                    altura = int(input("Ingrese la altura del rectángulo: "))
+
+                    # Llamar a la función con los dos argumentos
+                    area = rectangulo(base, altura)
+                    print(f"El área del rectángulo es: {area}")
+                    
+                elif opciones==3:
+                    entrada=int(input("ingrese el radio del circulo:"))
+                    print("el area del circulo es:"+str(circulo(entrada)))
             case _:
                 print("losiento debe elejir solo x o   y ")
                 
