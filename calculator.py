@@ -10,143 +10,148 @@ print("hola bienvenido " + nombre +" al menu principal")
 #funciones del programa de calculix
 
 #funciones de calculadora 
+
+#clase 
+
+class aritmetica:
 #suma
-def sumar():
-    try:
-        # Pide varios números separados por espacio
-        entrada = input("Ingresa los números separados por espacio: ")
+    def sumar():
+        try:
+            # Pide varios números separados por espacio
+            entrada = input("Ingresa los números separados por espacio: ")
 
-        # Convierte la entrada en una lista de floats
-        numeros = [float(n) for n in entrada.split()]
+            # Convierte la entrada en una lista de floats
+            numeros = [float(n) for n in entrada.split()]
 
-        # Suma los números de la lista
-        total = sum(numeros)
+            # Suma los números de la lista
+            total = sum(numeros)
 
-        # Si la suma es un número entero (ej. 15.0), lo muestra como entero
-        if total.is_integer():
-            print(f"La suma es: {int(total)}")
-            return int(total)
-        else:
-            print(f"La suma es: {total}")
-            return total
+            # Si la suma es un número entero (ej. 15.0), lo muestra como entero
+            if total.is_integer():
+                print(f"La suma es: {int(total)}")
+                return int(total)
+            else:
+                print(f"La suma es: {total}")
+                return total
 
-    except ValueError:
-        print("Error: Debes ingresar números válidos (enteros o decimales)")
-        return None
-
-
+        except ValueError:
+            print("Error: Debes ingresar números válidos (enteros o decimales)")
+            return None
 
 
 
-#resta 
 
-def restar():
-    try:
+
+    #resta 
+
+    def restar():
+        try:
+            #entrada de datos 
+            entrada = input("Ingresa los números separados por espacio: ")
+            #condicional para entrada de datos
+            if not entrada.strip():
+                print("No ingresaste ningún número.")
+                return 0
+            #agregado variable lista de numeros  asignando a entrada y 
+            # convirtiendo en lista con .split()
+            lista_numeros = entrada.split()
+            #convertir en float cada numero que esta lista_numeros y agregar a  numeros
+            numeros = [float(n) for n in lista_numeros]
+            #operacon y logica  de resta 
+            resultado = numeros[0]
+            for n in numeros[1:]:
+                resultado -= n
+            #si la suma es entero lo muestra como entero 
+            if resultado.is_integer():
+                resultado = int(resultado)
+            print(f"La resta es: {resultado}")
+            return resultado
+        except ValueError:
+            print("Error: Debes ingresar números válidos (enteros o decimales)")
+            return None
+
+
+
+    #multiplicacion 
+    def multiplicar():
+        try:
         #entrada de datos 
-        entrada = input("Ingresa los números separados por espacio: ")
-        #condicional para entrada de datos
-        if not entrada.strip():
-            print("No ingresaste ningún número.")
-            return 0
-        #agregado variable lista de numeros  asignando a entrada y 
-        # convirtiendo en lista con .split()
-        lista_numeros = entrada.split()
-        #convertir en float cada numero que esta lista_numeros y agregar a  numeros
-        numeros = [float(n) for n in lista_numeros]
-        #operacon y logica  de resta 
-        resultado = numeros[0]
-        for n in numeros[1:]:
-            resultado -= n
-        #si la suma es entero lo muestra como entero 
-        if resultado.is_integer():
-            resultado = int(resultado)
-        print(f"La resta es: {resultado}")
-        return resultado
-    except ValueError:
-        print("Error: Debes ingresar números válidos (enteros o decimales)")
-        return None
+            entrada = input("Ingresa los números separados por espacio: ")
+            #condicional para entrada de datos
+            if not entrada.strip():
+                print("No ingresaste ningún número.")
+                return 0
+            #agregado variable lista de numeros  asignando a entrada y 
+            # convirtiendo en lista con .split()
+            lista_numeros = entrada.split()
+            #convertir en float cada numero que esta lista_numeros y agregar a  numeros
+            numeros = [float(n) for n in lista_numeros]
+            #operacon y logica  de multiplicacion 
+            resultado = numeros[0]
+            for n in numeros[1:]:
+                resultado *= n
+            #si la suma es entero lo muestra como entero 
+            if resultado.is_integer():
+                resultado = int(resultado)
+            print(f"La multiplicacion es : {resultado}")
+            return resultado
+        except ValueError:
+            print("Error: Debes ingresar números válidos (enteros o decimales)")
+            return None
 
-
-
-#multiplicacion 
-def multiplicar():
-    try:
-    #entrada de datos 
-        entrada = input("Ingresa los números separados por espacio: ")
-        #condicional para entrada de datos
-        if not entrada.strip():
-            print("No ingresaste ningún número.")
-            return 0
-        #agregado variable lista de numeros  asignando a entrada y 
-        # convirtiendo en lista con .split()
-        lista_numeros = entrada.split()
-        #convertir en float cada numero que esta lista_numeros y agregar a  numeros
-        numeros = [float(n) for n in lista_numeros]
-        #operacon y logica  de multiplicacion 
-        resultado = numeros[0]
-        for n in numeros[1:]:
-            resultado *= n
-        #si la suma es entero lo muestra como entero 
-        if resultado.is_integer():
-            resultado = int(resultado)
-        print(f"La multiplicacion es : {resultado}")
-        return resultado
-    except ValueError:
-        print("Error: Debes ingresar números válidos (enteros o decimales)")
-        return None
-
-#divsion
-def dividir ():
-    try:
-    #entrada de datos 
-        entrada = input("Ingresa los números separados por espacio: ")
-        #condicional para entrada de datos
-        if not entrada.strip():
-            print("No ingresaste ningún número.")
-            return 0
-        #agregado variable lista de numeros  asignando a entrada y 
-        # convirtiendo en lista con .split()
-        lista_numeros = entrada.split()
-        #convertir en float cada numero que esta lista_numeros y agregar a  numeros
-        numeros = [float(n) for n in lista_numeros]
-        #operacon y logica  de division
-        resultado = numeros[0]
-        for n in numeros[1:]:
-            resultado //=n
-        #si la suma es entero lo muestra como entero 
-        if resultado.is_integer():
-            resultado = int(resultado)
-        print(f"la division es  : {resultado}")
-        return resultado
-    except ValueError:
-        print("Error: Debes ingresar números válidos (enteros o decimales)")
-        return None
+    #divsion
+    def dividir ():
+        try:
+        #entrada de datos 
+            entrada = input("Ingresa los números separados por espacio: ")
+            #condicional para entrada de datos
+            if not entrada.strip():
+                print("No ingresaste ningún número.")
+                return 0
+            #agregado variable lista de numeros  asignando a entrada y 
+            # convirtiendo en lista con .split()
+            lista_numeros = entrada.split()
+            #convertir en float cada numero que esta lista_numeros y agregar a  numeros
+            numeros = [float(n) for n in lista_numeros]
+            #operacon y logica  de division
+            resultado = numeros[0]
+            for n in numeros[1:]:
+                resultado //=n
+            #si la suma es entero lo muestra como entero 
+            if resultado.is_integer():
+                resultado = int(resultado)
+            print(f"la division es  : {resultado}")
+            return resultado
+        except ValueError:
+            print("Error: Debes ingresar números válidos (enteros o decimales)")
+            return None
     
 #funciones para calcular Areas de figuras geometricas
 
 #funcion area de un cuadrado 
+class figuras_geometricas:
 
-def cuadrado(a):
-    return a*a
-
-
-
-#funcion area de un circulo 
-
-def circulo(r):
-    return 3.1416*r*r
+    def cuadrado(a):
+        return a*a
 
 
 
-#funcion area de un triangulo
-def triangulo(l):
-    return l*l*l
+    #funcion area de un circulo 
+
+    def circulo(r):
+        return 3.1416*r*r
 
 
 
-#funcion area de un rectangulo
-def rectangulo (b,h):
-    return b*h
+    #funcion area de un triangulo
+    def triangulo(l):
+        return l*l*l
+
+
+
+    #funcion area de un rectangulo
+    def rectangulo (b,h):
+        return b*h
 
 
 
@@ -188,22 +193,22 @@ try:
                         case 1:
                             print(" elejiste la opcion de suma ")
                             # Ejecutar la función
-                            sumar()
+                            aritmetica.sumar()
                             
 
                         case 2:
                             print("elejiste la opcion de resta")
                             #ejecutar la funcion
-                            restar()
+                            aritmetica.restar()
 
                         case 3:
                             print("elejiste la opcion de multiplicacion ")
                             #ejecutar la funcion
-                            multiplicar()
+                            aritmetica.multiplicar()
                         case 4:
                             print("elejiste la opcion de  division")
                             #ejecutar la funcion
-                            dividir()
+                            aritmetica.dividir()
 
                         case _:
                             print("losiento debes elejir un numero asignado en menu de opciones")
@@ -225,11 +230,11 @@ try:
 
                 if opciones==0:
                     entrada=int(input("ingrese el lado del cuadrado  "))
-                    print("el area del cuadrado es "+str(cuadrado(entrada)) )
+                    print("el area del cuadrado es "+str(figuras_geometricas.cuadrado(entrada)) )
 
                 elif opciones==1:
                     entrada=int(input("ingrese el lado del triangulo: "))
-                    print("el area del triangulo es "+ str(triangulo(entrada)))
+                    print("el area del triangulo es "+ str(figuras_geometricas.triangulo(entrada)))
 
                 elif opciones==2:
                 
@@ -238,12 +243,12 @@ try:
                     altura = int(input("Ingrese la altura del rectángulo: "))
 
                     # Llamar a la función con los dos argumentos
-                    area = rectangulo(base, altura)
+                    area = figuras_geometricas.rectangulo(base, altura)
                     print(f"El área del rectángulo es: {area}")
                     
                 elif opciones==3:
                     entrada=int(input("ingrese el radio del circulo:"))
-                    print("el area del circulo es:"+str(circulo(entrada)))
+                    print("el area del circulo es:"+str(figuras_geometricas.circulo(entrada)))
             case _:
                 print("losiento debe elejir solo x o   y ")
                 
